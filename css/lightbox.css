@@ -1,0 +1,136 @@
+/* LIGHTBOX */
+
+.lightbox {
+    width: min(65vw, 760px);
+	box-sizing: border-box;
+    max-width: none;
+    max-height: 90vh;
+    padding: 38px;
+    border: 1px solid #d8d1c5;
+    background: #f4f1eb;
+    color: #292722;
+    position: fixed;
+	inset: 0;
+	margin: auto;
+    overflow: visible;
+    box-shadow: 0 12px 45px rgba(0, 0, 0, 0.12);
+	transform: none;
+}
+
+.lightbox::backdrop {
+    background: rgba(25, 25, 25, 0.78);
+}
+
+.lightbox-content {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    transform: translateY(-8px);
+}
+
+.lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: 65vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+	filter: drop-shadow(0 16px 18px rgba(29, 29, 27, 0.20));
+}
+
+/*.lightbox-title {
+    position: static;
+    align-self: flex-end;
+    margin-top: 8px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    color: #88847d;
+    letter-spacing: 0.04em;
+    text-align: right;
+}*/
+.lightbox-title {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    transform: translateY(calc(100% + 8px));
+    margin-top: 8px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    color: #88847d;
+    letter-spacing: 0.04em;
+    text-align: right;
+}
+
+.lightbox button {
+    position: absolute;
+    border: none;
+    background: transparent;
+    color: #292722;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 2rem;
+    line-height: 1;
+    padding: 0;
+}
+
+.lightbox-close {
+    top: 10px;
+    right: 14px;
+}
+
+.lightbox-prev {
+    left: 20px;
+    top: 50%;
+    bottom: auto;
+	position: absolute;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.lightbox-next {
+    right: 20px;
+    left: auto;
+    top: 50%;
+    bottom: auto;
+	position: absolute;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+	
+}
+
+.lightbox-prev svg,
+.lightbox-next svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+
+}
+
+@media (max-width: 600px) {
+    .lightbox {
+        width: 94vw;
+        padding: 42px 24px;
+    }
+
+    .lightbox-image {
+        max-height: 68vh;
+    }
+
+    .lightbox button {
+        font-size: 1.7rem;
+    }
+}

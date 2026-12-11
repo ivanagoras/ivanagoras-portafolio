@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="100%" height="100%"
+     viewBox="-20 -150 1350 350">
+
+  <g id="rana">
+ 
+    <animateMotion id="salto"
+      path="M 20 2 q 200 -500 600 2"
+      dur="0.7s"
+      fill="freeze"
+      accumulate="sum"
+      repeatCount="1"
+      begin="rana.click"
+      additive="sum"
+ restart="never"/>
+
+    <animateMotion id="resalto"
+      path="M 600 2 q 200 -500 780 2"
+      dur="0.7s"
+      fill="freeze"
+      repeatCount="1"
+      begin="salto.end"
+ restart="never"/>
+ 
+ 
+ <g transform="translate(300 150) scale(0.90) translate(-55 -28)">
+ 
+ 
+
+    <!-- CUERPO -->
+<g id="cuerpo">
+    <path id="ccuerpo"
+      d="M4.79022+44.65C1.04236+43.724+5.54191+35.6676+14.1643+27.8409C22.7868+20.0143+33.0406+15.8508+38.2191+13.7709C49.58+9.20765+57.0511+5.58313+74.6039+7.26027C78.2876+7.61224+88.8601+5.86065+92.9757+6.52166C98.7315+7.4461+102.34+9.46765+102.34+9.46765C102.34+9.46765+106.24+11.287+107.229+11.7015C110.606+13.1178+108.612+18.1866+106.93+18.5551C94.104+21.3658+91.6486+26.0953+81.6145+26.6367C77.6914+26.8484+67.3768+36.2452+55.2948+39.7429C38.5569+44.5885+17.2122+47.7191+4.79022+44.65Z"
+      fill="lime"
+      stroke="limegreen"
+      stroke-width="1.46"
+      stroke-linecap="round"
+      stroke-linejoin="round"/>
+ 
+  <animateTransform id="rotacionCuerpo"
+       attributeName="transform"
+          type="rotate"
+ values="0 16 42;-10 16 42;0 16 42"
+          begin="rana.click"
+          dur="0.7s"
+          repeatCount="2"
+ restart="never"/>
+ 
+ <!-- OJO -->
+    <path id="ojo"
+      d="M86.7022+8.4025C86.7022+4.90616+89.2736+2.07182+92.4455+2.07182C95.6175+2.07182+98.4416+4.91531+98.1888+8.4025C97.7748+14.116+94.3229+14.7332+92.4455+14.7332C89.2736+14.7332+86.7022+11.8988+86.7022+8.4025Z"
+      fill="#FFF"
+      stroke="#B8860B"
+      stroke-width="1.46"
+      stroke-linecap="round"
+      stroke-linejoin="round"/>
+
+    <ellipse cx="92.65" cy="8" rx="5" ry="3"
+      style="fill:#000"/>
+ 
+ 
+
+<g id="delanteras">
+
+      <g id="brazo" transform="translate(0 0)">
+
+        <animateTransform id="si"
+          attributeName="transform"
+          type="rotate"
+ values="-95 70 20;-35 70 20;0 70 20"
+         
+          begin="rana.click"
+          dur="0.7s"
+          repeatCount="2"
+ restart="never"/>
+
+        <path id="brazo-forma"
+          d="M74.631+17.0108C71.6472+16.4629+64.7931+28.8577+66.097+32.8103C67.0181+35.6025+71.3155+35.0485+72.6645+33.6936C74.6856+31.6636+82.5273+18.4607+74.631+17.0108Z"
+          fill="lime"
+          stroke="limegreen"
+          stroke-width="1.46"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+ 
+ <!-- ANTEBRAZO Y MANO DELANTERA -->
+        <g id="ant.brazo">
+
+          <animateTransform id="de"
+            attributeName="transform"
+            values="50 74 33;40 74 33;-30 74 33"
+type="rotate"
+            begin="rana.click"
+            dur="0.7s"
+            repeatCount="2"
+restart="never"/>
+
+          <path id="ant-brazo-forma"
+            d="M68.7419+31.7374C63.3195+34.7088+71.6171+47.1718+75.634+44.4541C78.3181+42.6382+73.7791+28.977+68.7419+31.7374Z"
+            fill="lime"
+            stroke="limegreen"
+            stroke-width="1.46"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+              <!-- MANO DELANTERA -->
+ <g id="dedos"></g>
+ <g id="mano-grupo">
+ <animateTransform id="des"
+ attributeName="transform"
+ begin="rana.click"
+ type="rotate"
+ values="0 76 42;40 76 42;20 76 42;0 76 42"
+ dur="0.7s"
+ repeatCount="2"
+ restart="never"/>
+ 
+ 
+          <path id="mano"
+            d="M73.0465+42.3749C73.358+38.326+76.9196+43.1787+81.5965+42.8134C86.2733+42.448+85.1041+43.471+89.2695+43.1057C93.4348+42.7403+93.0694+44.348+91.7541+45.4441C90.4387+46.5402+88.1051+44.7181+86.4974+45.522C88.5435+46.9104+93.6352+48.5015+92.9775+50.3284C92.3198+52.1553+85.4304+46.2932+84.4804+47.024C86.3073+49.5817+87.2964+53.9209+85.1041+52.971C82.9118+52.021+82.4003+45.2249+81.3772+47.0518C80.3542+48.8787+80.4803+53.1156+78.2149+51.8733C75.9496+50.631+78.8926+45.8826+78.8926+45.8826C75.7504+47.9287+72.9004+44.2749+73.0465+42.3749Z"
+            fill="lime"
+            stroke="limegreen"
+            stroke-width="1.46"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+</g>
+
+        </g>
+
+       
+      </g>
+    </g>
+ 
+ </g>
+
+   
+
+    <!-- PATAS TRASERAS -->
+    <g id="traceras">
+
+      <g id="ppierna-grupo" transform="translate(0 0)">
+
+        <animateTransform id="yo"
+          attributeName="transform"
+          type="rotate"
+ values="20 16 42;180 16 42;20 16 42;0 16 42"        
+          begin="rana.click+0.03s"
+          dur="0.7s"
+          repeatCount="2"
+ restart="never"/>
+
+        <path id="ppierna"
+          d="M49.9621+25.2318C47.4399+16.9364+30.411+24.2345+24.37+26.1931C15.7394+28.9913+6.04649+36.1919+9.6091+45.0227C13.696+55.1533+54.4687+40.0538+49.9621+25.2318Z"
+          fill="lime"
+          stroke="limegreen"
+          stroke-width="1"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+        <!-- ANTEPIERNA TRASERA -->
+        <g id="ant.pierna">
+
+          <animateTransform id="lo"
+            attributeName="transform"
+            type="rotate"
+values="0 43 29;-140 43 29;10 43 29;0 43 29"                        
+            begin="rana.click+0.03s"
+            dur="0.7s"
+            repeatCount="2"
+restart="never"/>
+
+          <path id="ant-pierna-forma"
+            d="M9.19065+47.3464C6.29862+43.4174+44.7006+12.2577+49.7906+26.4697C56.6603+45.651+11.1722+50.0385+9.19065+47.3464Z"
+            fill="lime"
+            stroke="limegreen"
+            stroke-width="1"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+          <!-- MANO TRASERA -->
+          <path id="p.atraz.mano"
+            d="M10.2167+44.4417C15.2038+39.6942+31.8436+46.8053+37.5615+46.8218C43.198+46.838+47.9091+44.979+51.5857+45.0985C53.6628+45.1659+58.3327+44.9879+60.3751+44.706C61.8358+44.5043+65.2997+43.7514+65.1826+45.6528C65.0655+47.5542+62.8221+47.0352+61.202+47.0673C58.9226+47.1124+54.4614+47.0931+53.8236+48.1831C53.5392+48.6691+60.4703+48.7384+62.5793+48.7234C64.4812+48.7098+68.2591+48.5379+67.8681+49.8524C67.4771+51.167+66.3498+51.7575+63.233+50.9221C62.3053+50.6734+52.6542+50.4925+51.0334+50.3328C48.7646+50.1093+54.9761+51.7564+56.2803+52.4671C57.9283+53.3652+62.5199+53.3585+60.7966+55.1412C58.0554+57.9769+55.5764+54.1687+53.9627+53.8339C52.0298+53.4328+44.0123+50.8364+42.7909+51.1003C39.5484+51.8009+31.7201+51.6204+26.1588+50.9429C23.3136+50.5962+18.5233+50.4199+15.2352+49.483C10.552+48.1487+8.33271+46.2352+10.2167+44.4417Z"
+            fill="lime"
+            stroke="limegreen"
+            stroke-width="1"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <animateTransform id="te"
+              attributeName="transform"
+              type="rotate"
+ values="0 14 46;70 14 46;-5 14 46;0 14 46"
+              begin="rana.click+0.03s"
+              dur="0.7s"
+              repeatCount="2"
+ restart="never"/>
+          </path>
+
+        </g>
+      </g>
+    </g>
+
+   
+</g>
+
+  </g>
+
+</svg>
