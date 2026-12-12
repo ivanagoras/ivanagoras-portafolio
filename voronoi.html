@@ -40,6 +40,7 @@ iframe {
     background: rgba(244, 241, 235, 0.90);
     color: #303B43;
     text-align: center;
+	position: relative;
 }
 
 .invite-modal h1 {
@@ -51,6 +52,10 @@ iframe {
     line-height: 1.1;
     letter-spacing: 0.02em;
     text-align: center;
+}
+
+.android {
+    color: #3DDC84;
 }
 
 .invite-modal p {
@@ -83,7 +88,7 @@ iframe {
 
 .platform-note {
     margin: -14px 0 24px;
-    color: #527A9C;
+    color: ##a4c639;
     font-size: 12px;
     font-weight: 500;
 }
@@ -110,6 +115,18 @@ iframe {
     color: #a88a50;
 }
 
+.invite-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
 </style>
 </head>
 <body>
@@ -121,6 +138,13 @@ iframe {
 
 <div class="invite-overlay" id="inviteOverlay">
     <div class="invite-modal">
+	<button
+    type="button"
+    class="invite-close"
+    id="inviteClose"
+    aria-label="Close invitation">
+    ×
+</button>
         <h1>Help test Voronoi</h1>
 
         <p>
@@ -128,7 +152,8 @@ iframe {
         </p>
 
         <p class="platform-note">
-            Available for Android only.
+		<span class="android">
+            Available for Android only.</span>
         </p>
 
         <a
@@ -146,6 +171,7 @@ iframe {
             privacy policies.
         </p>
     </div>
+	
 </div>
 
 <button
@@ -159,8 +185,12 @@ iframe {
 (function () {
     var overlay = document.getElementById("inviteOverlay");
     var link = document.getElementById("testingLink");
+	var closeButton = document.getElementById("inviteClose");
 
     if (!overlay || !link) return;
+	if (closeButton) {
+    closeButton.addEventListener("click", closeInvite);
+}
 
     function closeInvite() {
         overlay.style.display = "none";
