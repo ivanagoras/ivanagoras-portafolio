@@ -1,5 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+<script>
+(function () {
+    const language = navigator.language || "";
+
+    if (language.toLowerCase().startsWith("en")) {
+        window.location.replace("voronoi-en.html");
+    }
+})();
+</script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -88,7 +97,7 @@ iframe {
 
 .platform-note {
     margin: -14px 0 24px;
-    color: ##a4c639;
+    color: #3DDC84;
     font-size: 12px;
     font-weight: 500;
 }
@@ -145,15 +154,15 @@ iframe {
     aria-label="Close invitation">
     ×
 </button>
-        <h1>Help test Voronoi</h1>
+        <h1>Ayuda a probar Voronoi</h1>
 
         <p>
-            Join the closed testing program and help improve the application.
+            Únete al programa de pruebas cerradas y ayuda a mejorar la aplicación.
         </p>
 
         <p class="platform-note">
 		<span class="android">
-            Available for Android only.</span>
+            Disponible únicamente para Android.</span>
         </p>
 
         <a
@@ -161,14 +170,11 @@ iframe {
             href="https://play.google.com/apps/testing/com.ivanagoras.voronoiv3"
             target="_blank"
             rel="noopener">
-            Become a tester
+            Participar como tester
         </a>
 		<p class="privacy-note">
-            Your email address will be used only to manage the closed testing
-            program. Once the testing and Google Play verification process is
-            complete, I will delete the email addresses from the tester group
-            I manage. Google may retain information according to its own
-            privacy policies.
+            Tu dirección de correo electrónico se utilizará únicamente para gestionar el programa de pruebas cerradas. Una vez finalizados el periodo de pruebas y el proceso de verificación de Google Play, eliminaré las direcciones de correo electrónico del grupo de testers que administro. Google podrá conservar información de acuerdo con sus propias políticas de privacidad.
+
         </p>
     </div>
 	
@@ -178,7 +184,7 @@ iframe {
     type="button"
     class="testing-link"
     id="testingLink">
-    Join the testing program ↗
+    Únete al programa de pruebas ↗
 </button>
 
 <script>
