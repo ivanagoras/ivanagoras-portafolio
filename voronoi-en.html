@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voronoi — Circle Packing Art | Ivanagoras</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.invite-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(29, 29, 27, 0.22);
+}
+
+.invite-modal {
+    width: min(420px, calc(100% - 48px));
+    box-sizing: border-box;
+    padding: 42px 36px;
+    background: rgba(244, 241, 235, 0.90);
+    color: #303B43;
+    text-align: center;
+	position: relative;
+}
+
+.invite-modal h1 {
+    margin: 0 auto 24px;
+    max-width: none;
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+.android {
+    color: #3DDC84;
+}
+
+.invite-modal p {
+    margin: 0 0 28px;
+    color: #66615b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.tester-button {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #527A9C;
+    color: #F4F1EB;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.tester-button:hover {
+    background: #3D627F;
+}
+.invite-modal .privacy-note {
+    margin: 34px 0 0;
+    color: #8b847b;
+    font-size: 12px;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+.platform-note {
+    margin: -14px 0 24px;
+    color: #3DDC84;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.testing-link {
+    display: none;
+    position: fixed;
+    right: 28px;
+    bottom: 24px;
+    z-index: 11;
+    padding: 6px 6px;
+    border: 0;
+    background: rgba(200, 169, 110, 0.22);
+    color: #c8a96e;
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: color 0.2s ease;
+	border-radius: 3px
+}
+
+.testing-link:hover {
+    color: #a88a50;
+}
+
+.invite-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+
+<iframe
+    src="https://voronoi-v3.vercel.app"
+    title="Voronoi — Circle Packing Art">
+</iframe>
+
+<div class="invite-overlay" id="inviteOverlay">
+    <div class="invite-modal">
+	<button
+    type="button"
+    class="invite-close"
+    id="inviteClose"
+    aria-label="Close invitation">
+    ×
+</button>
+        <h1>Help test Voronoi</h1>
+
+        <p>
+            Join the closed testing program and help improve the application.
+        </p>
+
+        <p class="platform-note">
+		<span class="android">
+            Available for Android only.</span>
+        </p>
+
+        <a
+            class="tester-button"
+            href="https://play.google.com/apps/testing/com.ivanagoras.voronoiv3"
+            target="_blank"
+            rel="noopener">
+            Become a tester
+        </a>
+		<p class="privacy-note">
+            Your email address will be used only to manage the closed testing
+            program. Once the testing and Google Play verification process is
+            complete, I will delete the email addresses from the tester group
+            I manage. Google may retain information according to its own
+            privacy policies.
+        </p>
+    </div>
+	
+</div>
+
+<button
+    type="button"
+    class="testing-link"
+    id="testingLink">
+    Join the testing program ↗
+</button>
+
+<script>
+(function () {
+    var overlay = document.getElementById("inviteOverlay");
+    var link = document.getElementById("testingLink");
+	var closeButton = document.getElementById("inviteClose");
+
+    if (!overlay || !link) return;
+	if (closeButton) {
+    closeButton.addEventListener("click", closeInvite);
+}
+
+    function closeInvite() {
+        overlay.style.display = "none";
+        link.style.display = "block";
+        sessionStorage.setItem("voronoiInviteClosedEn", "true");
+    }
+
+    function openInvite() {
+        overlay.style.display = "flex";
+        link.style.display = "none";
+    }
+
+    if (sessionStorage.getItem("voronoiInviteClosedEn") === "true") {
+        overlay.style.display = "none";
+        link.style.display = "block";
+    }
+
+    overlay.addEventListener("click", function (event) {
+        if (event.target === overlay) {
+            closeInvite();
+        }
+    });
+
+    link.addEventListener("click", openInvite);
+})();
+
+</script>
+
+
+</body>
+</html
