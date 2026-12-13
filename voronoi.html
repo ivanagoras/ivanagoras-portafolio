@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voronoi — Ivanagoras</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+
 <script>
 (function () {
     const language = navigator.language || "";
@@ -9,12 +16,6 @@
     }
 })();
 </script>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Voronoi — Ivanagoras</title>
-<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-<link rel="stylesheet" href="css/style.css">
 
 <style>
 html, body {
@@ -136,6 +137,33 @@ iframe {
     cursor: pointer;
 }
 
+.language-switch {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+.language-switch a {
+    color: #66615b;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.language-switch a:hover {
+    color: #527A9C;
+}
+
+.language-switch span {
+    color: #8b847b;
+}
+
+
+
 </style>
 </head>
 <body>
@@ -147,6 +175,11 @@ iframe {
 
 <div class="invite-overlay" id="inviteOverlay">
     <div class="invite-modal">
+	<div class="language-switch">
+    <a href="voronoi.html" lang="es">ES</a>
+    <span>|</span>
+    <a href="voronoi-en.html" lang="en">EN</a>
+</div>
 	<button
     type="button"
     class="invite-close"
@@ -224,6 +257,7 @@ iframe {
 })();
 
 </script>
+
 
 
 </body>
