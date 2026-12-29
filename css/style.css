@@ -50,7 +50,12 @@
   .brand .logo { width: 180px; height: auto; flex: none; position: relative; top: -12px;}
 /* .brand .logo path { fill: var(--logo-blue); }*/
 /*  .brand .dot { color: var(--accent); }*/
-  .site-nav { display: none; align-items: center; gap: 32px; color: var(--muted);}
+  .site-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+}
   .site-nav a {
     font-size: 11px;
     text-transform: uppercase;
