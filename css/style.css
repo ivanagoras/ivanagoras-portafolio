@@ -151,9 +151,9 @@
   /* ---------- Ciclista (una sola pasada, sobre el kicker de la portada) ---------- */
   .rider-lane {
     --title-size: clamp(3.5rem, 11vw, 11rem);       /* mismo tamaño que el h1 */
-    --rider-h: calc(var(--title-size) * 0.48);        /* altura de la "a" minúscula; sube o baja .48 para ajustar */
+    --rider-h: calc(var(--title-size) * 0.7);        /* altura de la "a" minúscula; sube o baja .48 para ajustar */
     --rider-w: calc(var(--rider-h) * 0.65);
-    --cross: 6s;                                    /* tiempo en cruzar la zona del título */
+    --cross: 4s;                                    /* tiempo en cruzar la zona del título */
     --cycle: .8s;
 	/* duración de un ciclo de los 7 fotogramas */
 	width: 65%;
