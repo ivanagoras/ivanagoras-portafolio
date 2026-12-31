@@ -6,7 +6,7 @@
   <g id="rana">
  
     <animateMotion id="salto"
-      path="M 20 2 q 200 -500 600 2"
+      path="M 20 2 q 200 -500 550 2"
       dur="0.7s"
       fill="freeze"
       accumulate="sum"
@@ -16,7 +16,7 @@
  restart="never"/>
 
     <animateMotion id="resalto"
-      path="M 600 2 q 200 -500 780 2"
+      path="M 550 2 q 200 -500 540 2"
       dur="0.7s"
       fill="freeze"
       repeatCount="1"
@@ -24,7 +24,7 @@
  restart="never"/>
  
  
- <g transform="translate(300 150) scale(0.90) translate(-55 -28)">
+ <g transform="translate(100 150) scale(0.90) translate(-55 -28)">
  
  
 

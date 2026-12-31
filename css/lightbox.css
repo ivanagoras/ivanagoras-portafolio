@@ -83,7 +83,7 @@
 }
 
 .lightbox-prev {
-    left: 20px;
+    left: 10px;
     top: 50%;
     bottom: auto;
 	position: absolute;
@@ -97,7 +97,7 @@
 }
 
 .lightbox-next {
-    right: 20px;
+    right: 10px;
     left: auto;
     top: 50%;
     bottom: auto;
@@ -122,12 +122,26 @@
 
 @media (max-width: 600px) {
     .lightbox {
-        width: 94vw;
-        padding: 42px 24px;
+        width: 98vw;
+        max-height: 94vh;
+        padding: 42px 44px;
+    }
+
+    .lightbox-content {
+        width: 100%;
     }
 
     .lightbox-image {
-        max-height: 68vh;
+        max-width: 100%;
+        max-height: 78vh;
+    }
+
+    .lightbox-prev {
+        left: 10px;
+    }
+
+    .lightbox-next {
+        right: 10px;
     }
 
     .lightbox button {

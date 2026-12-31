@@ -29,13 +29,28 @@
 								</svg>
 								<!-- <span><span class="dot">.</span></span>-->
 							</a>
-							<nav class="site-nav" aria-label="Main">
-								<a href="#work">Selected work</a>
-								<a href="#about">About</a>
-				<a href="obras.html">All work</a>
-								<a href="#contact">Contact</a>
-							</nav>
-							<a class="pill" href="#contact">Let’s talk</a>
+							<nav class="site-nav" id="mainNav" aria-label="Main">
+  <a href="#work">Selected work</a>
+  <a href="#about">About</a>
+  <a href="obras.html">All work</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="header-actions">
+  <a class="pill" href="#contact">Let’s talk</a>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="mainNav"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 7h18M3 12h18M3 17h18"/>
+    </svg>
+  </button>
+</div>
 						</header>
 						<main>
 							<section class="hero">
@@ -264,6 +279,39 @@ document.addEventListener("DOMContentLoaded", function () {
         connectFrog();
     }
 
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const menuButton = document.querySelector(".menu-toggle");
+  const menu = document.getElementById("mainNav");
+
+  if (!menuButton || !menu) return;
+
+  function closeMenu() {
+    menu.classList.remove("is-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+  }
+
+  menuButton.addEventListener("click", function () {
+    const isOpen = menu.classList.toggle("is-open");
+
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
+
+  menu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeMenu();
+  });
 });
 </script>
 												</body>

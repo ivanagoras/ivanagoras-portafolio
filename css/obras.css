@@ -121,9 +121,10 @@ footer {
 .piece-meta {
     margin-top: 8px;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-	gap: 3px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
 }
 
 .piece-meta h3 {
